@@ -9,22 +9,13 @@ profile:
     linkedin: LINKEDIN_PROFILE_URL
     website: PUBLIC_SITE_URL
   summary: >
-    Founding engineer and patent-holder, 16 years shipping product at the interface layer. As first UI engineer at WitnessAI I built the AI security workflows the product sold on: contextual review of user and LLM interactions, policy-block notifications, and incident triage; I also designed the browser-side interception layer now covered by US patent 12,587,529. The RBAC and enterprise SSO systems I owned unblocked WitnessAI's first multi-million-dollar deals. Earlier, a GraphQL BFF and event-driven services over a decomposed monolith at Southwest, and billing shipped end to end at Survata from Groovy service logic and schema design through the UI. Independently ship applied AI end to end: QueQue turns natural language into shell commands over an LLM API, distributed via Homebrew; Etch is a browser extension on Chrome and Firefox spanning seven LLM platforms; pm-loop is a bounded agent-to-agent review loop running in CI.
+    Founding engineer and patent-holder, 17 years shipping product at the interface layer. As first UI engineer at WitnessAI I built the AI security workflows the product sold on: contextual review of user and LLM interactions, policy-block notifications, and incident triage; I also designed the browser-side interception layer now covered by US patent 12,587,529. The RBAC and enterprise SSO systems I owned unblocked WitnessAI's first multi-million-dollar deals. Earlier, a GraphQL BFF and event-driven services over a decomposed monolith at Southwest, and billing shipped end to end at Survata from Groovy service logic and schema design through the UI. Independently ship applied AI end to end: QueQue turns natural language into shell commands over an LLM API (Claude by default, OpenAI and Ollama supported), distributed via Homebrew; Etch is a browser extension on Chrome and Firefox spanning seven LLM platforms; pm-loop is a bounded agent-to-agent review loop running in CI. I've been shipping independently since January 2026 and am now looking for my next founding or staff engineering role.
 
 core_strengths:
-  - Patented real-time policy enforcement on live AI traffic, proxy-injected on model input and output
-  - Production surfaces for inspecting live user and LLM conversation traffic
-  - "AI product surfaces enterprise buyers evaluate: incident triage, policy-block notification"
-  - "Agent-to-agent loops that terminate: persisted triage state and iteration caps in CI"
-  - Model output shaped for surfaces where a wrong answer is destructive, including natural language to executable shell
-  - "Access control and data-leakage defense for AI systems: RBAC, SOC2 readiness, enterprise SSO"
-  - Seven LLM platform integrations, resilient to UI churn in surfaces I do not control
-  - LLM developer tools shipped and distributed solo
-  # - ML classification and automation turned into workflows people actually use
-  - Honest tradeoff calls across scope, speed, and long-term complexity
-  - Long-lived codebases held together by migrations, decomposition, and boundaries that last
-  - React + TypeScript monorepos, GraphQL BFF contracts
-  - "Features owned end to end: service logic and SQL schema design through to the shipped UI"
+  - "LLM integration: Anthropic, OpenAI and Ollama providers, Claude Code agents and skills, output design for destructive surfaces, bounded agent-to-agent loops"
+  - "AI security and enterprise readiness: real-time policy enforcement on model I/O, RBAC, enterprise SSO (WorkOS), SOC2"
+  - "Frontend architecture: React + TypeScript monorepos, component libraries, GraphQL BFF contracts, Manifest V3 WebExtensions"
+  - "End-to-end ownership: service logic and SQL schema through shipped UI, CI and release automation, solo distribution via Homebrew and browser stores"
 
 experience:
   - company: WitnessAI
@@ -67,21 +58,23 @@ experience:
     impact: >
       Reduced complexity and enabled scalable frontend ownership across teams.
 
-  - company: Confidential Client (NDA)
-    title: Lead Frontend Engineer
+  - company: CloseBuy
+    title: Technical Co-Founder
     location: Remote
     start: 2020-06
     end: 2022-05
     summary: >
-      Principal frontend engineer for a multi-app platform integrating
-      ML-driven workflows.
+      Built a shop-local discovery product: a browser
+      extension that recognized Amazon shopping and surfaced equivalent products
+      from local stores, backed by a scraping and search pipeline.
     highlights:
-      - Designed a React + TypeScript monorepo hosting multiple apps that shared core primitives.
-      - Partnered with ML teams and product leaders to shape how classification and automation surfaced in user workflows.
-      - Established A11y, analytics, performance, and testing standards; built design systems that absorbed complexity so product teams moved faster.
+      - "Built and launched the product end to end as technical co-founder and sole engineer: a cross-browser React extension (content scripts for Amazon and Shopify storefronts, popup and in-page flyover, purchase tracking), a Gatsby shopping site, and the closebuyme.com marketing site (Nx)."
+      - "Built the data pipeline that powered it: recurring scrapes of local shops, recon tooling for sourcing new stores, and normalized loads of millions of products into an AWS-hosted Elasticsearch index."
+      - "Designed the AWS backend: Amplify/AppSync GraphQL, Lambdas for product classification, geo lookup, search-result merging and scheduled jobs."
+      - Wrote a rule-based product classifier that maps product titles and search queries to categories, as a first pass designed to be replaced by an ML model later.
+      - Instrumented the extension with Segment analytics and Sentry, with automated tests on the scraper and Lambdas.
     impact: >
-      Enabled scalable product development and ML integration into
-      user-facing workflows.
+      Shipped a working multi-surface product (extension, shopping site, search index, backend) to real users.
 
   - company: Survata
     title: Lead Frontend Engineer
@@ -129,14 +122,19 @@ projects:
     highlights:
       - "GitHub Action running Claude as a PM partner whenever a Codex reviewer bot comments on a PR: fixes real bugs, files tickets for out-of-scope concerns, and pushes back on premature or style-only feedback."
       - Persists triage state across runs and caps iterations, so the fix → re-review loop terminates instead of spinning.
+    technologies: [GitHub Actions, Claude Code Action, Claude Code Skills, OpenAI Codex code review, GitHub CLI / REST API, Git]
   - name: QueQue
     tagline: Natural language to shell commands via LLM API, triggered with `??` pasted right back into your terminal.
     href: https://github.com/k-leumas/queque
     start: 2026-05
     highlights:
       - "Prompt and output design for a destructive surface: generated commands are pasted to the prompt line for review, never auto-executed."
+      - Installed-apps awareness. QueQue keeps a list of apps installed on the machine; when a suggested tool is not installed, the result comes with an install script.
+      - "Provider-agnostic: Claude is the default, with OpenAI and Ollama (local models) also supported."
       - CLI distributed via Homebrew tap, Zsh plugin, and Zellij integration.
       - Designed for interrupted workflows. Queue now, run when unblocked.
+      - Built substantial portions with Claude Code CLI.
+    technologies: [TypeScript, Node.js, Anthropic SDK, OpenAI API, Ollama, Claude Code CLI, React Ink, Zod, Zsh, Homebrew, Vitest, semantic-release]
 
   - name: Etch
     tagline: One-click marking via hover handle — jump back right back to the block section you bookmarked from anywhere.
@@ -145,6 +143,7 @@ projects:
     highlights:
       - Selectorless, geometry-based architecture keeps bookmarks resilient to UI changes across platforms you do not control.
       - Browser extension shipped on Chrome and Firefox; supports ChatGPT, Claude, Gemini, Copilot, Perplexity, Grok, and Mistral.
+    technologies: [JavaScript, Manifest V3 WebExtensions, esbuild, Playwright, Vitest, web-ext, GitHub Actions, Astro]
       # - MCP server exposing bookmarked context to other tools.
       # - FTS5 SQLite search layer with bm25 ranking and owner-scoped filtering.
 
@@ -163,7 +162,7 @@ technologies:
   - React
   - Node.js
   - GraphQL
-  - LLM APIs (Anthropic, OpenAI)
+  - LLM APIs (Anthropic, OpenAI, Ollama)
   - GitHub Actions
   - WebExtensions (Chrome, Firefox)
   - AWS (Lambda, Kinesis, DynamoDB, CloudFront)

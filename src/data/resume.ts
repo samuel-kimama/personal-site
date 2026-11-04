@@ -94,6 +94,7 @@ export async function getResumeData() {
     description: item.description,
     period: formatProjectStart(item.start),
     highlights: item.highlights,
+    technologies: item.technologies ?? [],
   }));
   const education = {
     degree: resume.education.degree,
