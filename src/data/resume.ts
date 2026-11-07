@@ -20,6 +20,7 @@ const monthFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 function formatMonth(value: string) {
+  if (value === "Present") return value;
   return monthFormatter.format(new Date(`${value}-01T00:00:00Z`));
 }
 
