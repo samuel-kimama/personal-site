@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import pdf from "astro-pdf";
+import resumeErrorOverlay from "./src/integrations/resume-error-overlay.mjs";
 
 const customDomain = existsSync("./public/CNAME")
   ? readFileSync("./public/CNAME", "utf-8").trim()
@@ -54,6 +55,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    resumeErrorOverlay(),
     icon({
       include: {
         mdi: ["linkedin", "github"],
