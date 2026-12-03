@@ -1,0 +1,7 @@
+/* Static (non-variable) instances for the resume PDF only.
+   Chrome converts variable fonts to bulky Type 3 glyphs when printing; static
+   instances embed as small TrueType subsets. Regenerate with scripts/build-print-fonts.py. */
+@font-face { font-family: "Manrope"; font-weight: 400; src: url("/fonts/print/manrope-400.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 600; src: url("/fonts/print/manrope-600.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; src: url("/fonts/print/manrope-700.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 400 700; src: url("/fonts/print/fraunces-600.woff2") format("woff2"); }
