@@ -1,4 +1,5 @@
 {
   "framework": "astro",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "installCommand": "dnf install -y nss nspr atk at-spi2-atk cups-libs libdrm libxkbcommon libXcomposite libXdamage libXext libXfixes libXrandr libxshmfence mesa-libgbm pango alsa-lib && npm install"
 }
