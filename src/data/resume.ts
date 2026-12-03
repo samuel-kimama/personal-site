@@ -67,11 +67,15 @@ function formatProjectStart(value?: string) {
   return formatMonth(trimmed);
 }
 
-export async function getResumeData() {
-  const entry = await getEntry("resume", "resume");
+/**
+ * Loads a resume for rendering. With no id this is the main resume (src/data/resume.yaml);
+ * with an id it is a tailored resume from src/data/resumes/<id>.yaml.
+ */
+export async function getResumeData(id?: string) {
+  const entry = id ? await getEntry("resumes", id) : await getEntry("resume", "resume");
 
   if (!entry) {
-    throw new Error('Missing resume content entry "resume".');
+    throw new Error(id ? `Missing tailored resume "${id}" in src/data/resumes/.` : 'Missing resume content entry "resume".');
   }
 
   const resume = entry.data;
@@ -136,3 +140,5 @@ export async function getResumeData() {
     timeline,
   };
 }
+
+export type ResumeData = Awaited<ReturnType<typeof getResumeData>>;
