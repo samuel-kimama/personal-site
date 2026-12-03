@@ -38,7 +38,9 @@ const env = {
 const getEnv = (key) => process.env[key] || env[key] || "";
 const site = getEnv("PUBLIC_SITE_URL")
   || (customDomain ? `https://${customDomain}` : "https://samuel-kimama.github.io");
-const isCI = getEnv("CI") === "true";
+// Chrome refuses to run as root (GitHub Actions, Vercel) without --no-sandbox.
+// Vercel sets VERCEL=1 and CI=1 rather than CI=true.
+const isCI = ["true", "1"].includes(getEnv("CI")) || getEnv("VERCEL") === "1";
 const resumePdfOptions = {
   throwOnFail: true,
   pdf: {
