@@ -7,3 +7,6 @@ dist
 .env
 npm-debug.log*
 .env*
+
+# Tailored resumes are private: never commit them (see .github/workflows/resume-pdfs.yml)
+src/data/resumes/
