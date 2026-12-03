@@ -1,18 +1,20 @@
 name: Tailored resume PDFs
 
-# Renders tailored resumes (src/data/resumes/<id>.yaml) to PDF and attaches
-# them to the run as a downloadable artifact. Nothing here deploys.
-#   - push touching src/data/resumes/**: builds only the YAML files changed in that push
-#   - manual run (workflow_dispatch): builds every tailored resume, or the ids you list
+# Renders tailored resumes to PDF and attaches them to the run as a downloadable
+# artifact (kept 30 days). Resumes are never committed: they arrive as a run input,
+# a base64 gzipped tar of <id>.yaml files, and only exist inside the runner.
+#   tar -czf - -C <dir> *.yaml | base64 -w0 > payload.txt
+#   gh workflow run resume-pdfs.yml -R samuel-kimama/personal-site -f resumes="$(cat payload.txt)"
+# Nothing here deploys.
 
 on:
-  push:
-    paths:
-      - "src/data/resumes/**"
   workflow_dispatch:
     inputs:
-      ids:
-        description: "Space-separated resume ids (file names without .yaml). Blank = all."
+      resumes:
+        description: "base64 of a gzipped tar of tailored resume YAML files"
+        required: true
+      label:
+        description: "Optional label for the artifact name, e.g. 2026-12-03"
         required: false
         default: ""
 
@@ -20,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: resume-pdfs-${{ github.ref }}
+  group: resume-pdfs-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -29,27 +31,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
-      - name: Work out which resumes to package
-        id: ids
+      - name: Unpack resumes from the run input
         env:
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
-          INPUT_IDS: ${{ github.event.inputs.ids }}
-          EVENT: ${{ github.event_name }}
+          RESUMES: ${{ inputs.resumes }}
         run: |
-          if [ "$EVENT" = "workflow_dispatch" ]; then
-            IDS="$INPUT_IDS"
-          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
-            IDS=$(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- 'src/data/resumes/*.yaml' \
-              | xargs -r -n1 basename | sed 's/\.yaml$//' | tr '\n' ' ')
-          else
-            IDS=""
-          fi
-          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
-          echo "Resumes to package: ${IDS:-all}"
+          mkdir -p src/data/resumes
+          printf '%s' "$RESUMES" | base64 -d | tar -xzf - -C src/data/resumes --wildcards '*.yaml'
+          ls -1 src/data/resumes
+          test -n "$(ls src/data/resumes/*.yaml 2>/dev/null)" || { echo "::error::No resume YAML files in the input"; exit 1; }
 
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -90,18 +80,9 @@ jobs:
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
 
       - name: Collect PDFs
-        env:
-          IDS: ${{ steps.ids.outputs.ids }}
         run: |
           mkdir -p out
-          if [ -z "$IDS" ]; then
-            cp dist/Samuel-Kimama-Resume-*.pdf out/ 2>/dev/null || true
-          else
-            for id in $IDS; do
-              f="dist/Samuel-Kimama-Resume-${id}.pdf"
-              if [ -f "$f" ]; then cp "$f" out/; else echo "::warning::No PDF rendered for $id"; fi
-            done
-          fi
+          cp dist/Samuel-Kimama-Resume-*.pdf out/ 2>/dev/null || true
           # Shorter names for uploading: Samuel-Kimama-Resume-<company>-<title>.pdf
           for f in out/Samuel-Kimama-Resume-resume-*.pdf; do
             [ -e "$f" ] && mv "$f" "${f/Resume-resume-/Resume-}"
@@ -118,6 +99,6 @@ jobs:
       - name: Upload PDFs
         uses: actions/upload-artifact@v4
         with:
-          name: resume-pdfs-${{ github.run_number }}
+          name: resume-pdfs-${{ inputs.label || github.run_number }}
           path: out/*.pdf
           retention-days: 30
