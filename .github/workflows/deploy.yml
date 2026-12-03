@@ -73,6 +73,14 @@ jobs:
           # depending on whatever the runner image happens to ship today.
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
 
+      - name: Keep tailored resumes private
+        # Only the main resume (Samuel-Kimama-Resume.pdf) is published.
+        # Tailored PDFs and their HTML pages are built by resume-pdfs.yml as private artifacts.
+        run: |
+          rm -f dist/Samuel-Kimama-Resume-*.pdf
+          find dist/resume-pdf -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} + 2>/dev/null || true
+          ls dist | grep -i resume || true
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
