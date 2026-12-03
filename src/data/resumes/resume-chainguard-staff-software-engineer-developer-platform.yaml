@@ -1,0 +1,197 @@
+profile:
+  name: Samuel Kimama
+  headline: Staff Engineer, Developer Platform and Agentic Automation
+  level: Staff / Principal
+  location: Oakland, CA (Remote)
+  contact:
+    github: https://github.com/samuelmburu
+    email: samuelkimama@protonmail.com
+    linkedin: https://www.linkedin.com/in/samuelkimama
+    website: https://samuelkimama.com
+  summary: 'Engineer and named inventor on a US patent for real-time AI security, with 17 years shipping production software and platforms other engineers build on. I build agent-driven change workflows with safety built in: pm-loop runs Claude in GitHub Actions to triage a Codex reviewer''s comments on every PR, fixing real bugs, filing out-of-scope tickets, pushing back on style-only feedback and capping iterations so the loop terminates. At WitnessAI I set the React + TypeScript architecture and API contracts 5 frontend engineers built on, and designed the company-wide RBAC system that supported SOC2 readiness. I''m looking for a staff role scaling how agents land changes safely.
+
+    '
+core_strengths:
+- 'Agentic automation: Claude Code agents and skills, AI-assisted code review with Codex, bounded agent-to-agent loops with persisted state and iteration caps'
+- 'CI/CD and release: GitHub Actions workflows, semantic-release, Homebrew and browser-store distribution, Vitest and Playwright suites'
+- 'Platform foundations: monorepo architecture, shared component libraries and API contracts adopted across teams; onboarding cut from 1 week to 1 day'
+- 'Security: real-time policy enforcement on model I/O (US patent), RBAC, enterprise SSO (WorkOS), SOC2'
+experience:
+- company: Independent
+  title: Software Engineer, Applied AI Developer Tools
+  location: Remote
+  start: 2026-01
+  end: Present
+  summary: 'Designing, building and distributing applied AI developer tools solo.
+
+    '
+  highlights:
+  - 'Shipped three AI developer tools end to end: QueQue (natural language to shell, Homebrew), Etch (WebExtension across seven LLM platforms), pm-loop (bounded agent-to-agent review loop in CI).'
+  impact: 'All three are live: QueQue on Homebrew, Etch in the Chrome and Firefox stores, pm-loop in CI across multiple projects.
+
+    '
+- company: WitnessAI
+  title: Senior Software Engineer (Founding UI Engineer)
+  location: Remote
+  start: 2023-10
+  end: 2026-01
+  summary: 'First UI engineer, establishing frontend architecture and cross-team delivery patterns for a single-tenant AI security platform deployed per customer.
+
+    '
+  highlights:
+  - Established the React + TypeScript architecture, component library, and API contracts that 5 frontend engineers built on across the WitnessAI platform.
+  - Designed and shipped the company-wide RBAC system enforcing 5 roles across every route and UI control; partnered with backend to close data-leakage vectors and supported SOC2 readiness.
+  - 'Shipped 3 core customer workflows with ML, backend, and product, letting teams of 10–20 security analysts oversee AI activity from 250K+ daily end users: alert triage for security incidents, contextual review of user + LLM conversations, and end-user notifications when traffic was redirected or blocked by policy.'
+  - Led the enterprise SSO (WorkOS) integration required to close multiple Fortune 100 customers and a top-tier global telecom.
+  impact: 'Took the frontend from zero to the enterprise product surface WitnessAI sold on.
+
+    '
+  patents:
+  - title: Real-time security for AI interactions
+    description: Co-inventor. Proxy-injected, real-time policy enforcement on AI input/output.
+    number: US 12,587,529 B2
+    issued: Mar 2026
+    assignee: WitnessAI
+    href: https://patents.google.com/patent/US12587529B2/en
+    full_title: Methods and systems for security enhancement in artificial intelligence model interactions via automated injection and proxy server implementation
+- company: Southwest Airlines
+  title: Senior Software Engineer
+  location: Remote
+  start: 2022-06
+  end: 2023-05
+  summary: 'Modernization of the ground operations app flight attendants use at the gate in every airport Southwest serves, onto a cloud-native, micro-frontend architecture.
+
+    '
+  highlights:
+  - Shipped the migration behind feature flags and controlled cutovers, with no freeze on feature delivery.
+  - Designed event-driven integrations (Lambda, Kinesis, DynamoDB) so the frontend stayed up when backend systems did not.
+  - Ported the gate-side ground operations app off KnockoutJS, Backbone, and class-based React, defining the seams that split its legacy monolith into independently owned micro-frontends, unblocking two teams to ship in parallel.
+  - Built a GraphQL BFF layer, including the resolvers, that turned legacy APIs into UI-optimized read models.
+  impact: 'Modernized a gate-critical app while flight attendants kept using it across the network.
+
+    '
+- company: CloseBuy
+  title: Technical Co-Founder
+  location: Remote
+  start: 2020-06
+  end: 2022-05
+  summary: 'Built a shop-local discovery product: a browser extension that recognized Amazon shopping and surfaced equivalent products from local stores, backed by a scraping and search pipeline.
+
+    '
+  highlights:
+  - 'Built the data pipeline that powered it: recurring scrapes of local shops, recon tooling for sourcing new stores, and normalized loads of millions of products into an AWS-hosted Elasticsearch index.'
+  - 'Designed the AWS backend: Amplify/AppSync GraphQL, Lambdas for product classification, geo lookup, search-result merging and scheduled jobs.'
+  - 'Built and launched the product end to end as technical co-founder and sole engineer: a cross-browser React extension, a Gatsby shopping site, and the marketing site.'
+  impact: 'Took the product from idea to 120 installs.
+
+    '
+- company: Survata
+  title: Lead Frontend Engineer
+  location: San Francisco, CA
+  start: 2015-06
+  end: 2020-04
+  summary: 'First frontend engineer, later de facto lead for a B2B SaaS analytics platform.
+
+    '
+  highlights:
+  - Cut TTFB 67% for return visitors through architectural changes; reduced onboarding from 1 week to 1 day via standards and workflow tooling.
+  - Owned an AngularJS to React migration, using incremental-vs-rewrite tradeoffs to preserve product velocity through the transition.
+  - 'Shipped multi-pay-period billing end to end: Groovy service logic, GORM schema changes designed with the CTO, and a self-serve survey extension in the UI that removed CSRs from the renewal path.'
+  - Designed a D3-based data visualization plugin platform grounded in how analysts actually explored customer data.
+  impact: 'Grew the frontend from a one-engineer codebase into the platform a growing team shipped on for nearly five years.
+
+    '
+- company: LinkedIn
+  title: Senior Software Engineer
+  start: 2012-03
+  end: 2014-10
+  location: Mountain View, CA
+  summary: 'Led login and authentication flows across web and mobile web at LinkedIn scale.
+
+    '
+  highlights:
+  - Contributed core components to LinkedIn's shared UI system, used across multiple product surfaces on web and mobile web.
+  - Designed secure client-server preload patterns for LinkedIn's login and auth flow.
+  - Built the profile-page connection widget that helped users connect with new members via their shared connections, backed by an offline pipeline that pre-computed degrees of connection across LinkedIn's full 300M+ member graph.
+  impact: 'Owned surfaces every LinkedIn member touched: sign-in on web and mobile web, and the profile page.
+
+    '
+earlier_experience:
+- HP
+- Starbucks
+- Eddie Bauer
+- Resource Interactive (Victoria's Secret, Bath & Body Works, Gain, Tide, Clorox, P&G brands)
+projects:
+- name: pm-loop
+  tagline: CI loop where one agent triages another agent's code review.
+  description: Used in CI across multiple projects
+  start: 2026-03
+  highlights:
+  - 'GitHub Action running Claude as a PM partner whenever a Codex reviewer bot comments on a PR: fixes real bugs, files tickets for out-of-scope concerns, and pushes back on premature or style-only feedback.'
+  - Persists triage state across runs and caps iterations, so the fix → re-review loop terminates instead of spinning.
+  technologies:
+  - GitHub Actions
+  - Claude Code Action
+  - Claude Code Skills
+  - OpenAI Codex code review
+  - GitHub CLI / REST API
+  - Git
+- name: QueQue
+  tagline: Append `??` to a half-finished command or a description in any language; pick a suggestion and QueQue pastes it back into your terminal.
+  href: https://github.com/k-leumas/queque
+  start: 2026-05
+  highlights:
+  - 'Prompt and output design for a destructive surface: generated commands are pasted to the prompt line for review, never auto-executed.'
+  - Installed-apps awareness. QueQue keeps a list of apps installed on the machine; when a suggested tool is not installed, the result comes with an install script.
+  - 'Provider-agnostic: Claude is the default, with OpenAI and Ollama (local models) also supported.'
+  - CLI distributed via Homebrew tap, Zsh plugin, and Zellij integration.
+  technologies:
+  - TypeScript
+  - Node.js
+  - Anthropic SDK
+  - OpenAI API
+  - Ollama
+  - Claude Code CLI
+  - React Ink
+  - Zod
+  - Zsh
+  - Homebrew
+  - Vitest
+  - semantic-release
+  - GitHub Actions
+- name: Etch
+  tagline: One-click bookmarks via a hover handle; jump right back to any block you marked in an LLM chat.
+  href: https://k-leumas.github.io/etch-extension/
+  start: 2026-03
+  highlights:
+  - Selectorless, geometry-based architecture keeps bookmarks resilient to UI changes across platforms you do not control.
+  - Browser extension shipped on Chrome and Firefox; supports ChatGPT, Claude, Gemini, Copilot, Perplexity, Grok, and Mistral.
+  technologies:
+  - JavaScript
+  - Manifest V3 WebExtensions
+  - esbuild
+  - Playwright
+  - Vitest
+  - web-ext
+  - GitHub Actions
+  - Astro
+education:
+  degree: B.S. Computer Science & Engineering
+  school: The Ohio State University
+technologies:
+- GitHub Actions
+- LLM APIs (Anthropic, OpenAI, Ollama)
+- TypeScript / JavaScript (ES6+)
+- Node.js
+- AWS (Lambda, Kinesis, DynamoDB, CloudFront)
+- GraphQL
+- SQL
+- React
+- Jest / RTL
+- Vite
+- WebExtensions (Chrome, Firefox)
+- Astro
+- Single-SPA
+- D3
+- HTML/CSS
+- Groovy
