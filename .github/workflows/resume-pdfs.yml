@@ -1,0 +1,122 @@
+name: Tailored resume PDFs
+
+# Renders tailored resumes (src/data/resumes/<id>.yaml) to PDF and attaches
+# them to the run as a downloadable artifact. Nothing here deploys.
+#   - push touching src/data/resumes/**: builds only the YAML files changed in that push
+#   - manual run (workflow_dispatch): builds every tailored resume, or the ids you list
+
+on:
+  push:
+    paths:
+      - "src/data/resumes/**"
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Space-separated resume ids (file names without .yaml). Blank = all."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resume-pdfs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Work out which resumes to package
+        id: ids
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          INPUT_IDS: ${{ github.event.inputs.ids }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            IDS="$INPUT_IDS"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            IDS=$(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- 'src/data/resumes/*.yaml' \
+              | xargs -r -n1 basename | sed 's/\.yaml$//' | tr '\n' ' ')
+          else
+            IDS=""
+          fi
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+          echo "Resumes to package: ${IDS:-all}"
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+
+      - name: Compute dependency hash
+        id: dep-hash
+        run: |
+          echo "hash=$(jq -j '{dependencies, devDependencies, overrides}' package.json | sha256sum | cut -d' ' -f1)" >> $GITHUB_OUTPUT
+
+      - name: Cache node_modules
+        id: cache-node-modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ steps.dep-hash.outputs.hash }}
+
+      - name: Install dependencies
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: Setup Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+
+      - name: Build (renders the PDFs via astro-pdf)
+        run: npm run build
+        env:
+          NAME: ${{ secrets.NAME }}
+          EMAIL: ${{ secrets.EMAIL }}
+          LINKEDIN_PROFILE_URL: ${{ secrets.LINKEDIN_PROFILE_URL }}
+          GH_PROFILE_URL: ${{ secrets.GH_PROFILE_URL }}
+          PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL || vars.PUBLIC_SITE_URL || 'https://samuel-kimama.github.io' }}
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+
+      - name: Collect PDFs
+        env:
+          IDS: ${{ steps.ids.outputs.ids }}
+        run: |
+          mkdir -p out
+          if [ -z "$IDS" ]; then
+            cp dist/Samuel-Kimama-Resume-*.pdf out/ 2>/dev/null || true
+          else
+            for id in $IDS; do
+              f="dist/Samuel-Kimama-Resume-${id}.pdf"
+              if [ -f "$f" ]; then cp "$f" out/; else echo "::warning::No PDF rendered for $id"; fi
+            done
+          fi
+          # Shorter names for uploading: Samuel-Kimama-Resume-<company>-<title>.pdf
+          for f in out/Samuel-Kimama-Resume-resume-*.pdf; do
+            [ -e "$f" ] && mv "$f" "${f/Resume-resume-/Resume-}"
+          done
+          # Lossless size pass (~95 KB -> ~62 KB): object streams + max Flate compression
+          sudo apt-get install -y -qq qpdf >/dev/null
+          for f in out/*.pdf; do
+            qpdf --object-streams=generate --compress-streams=y --recompress-flate --compression-level=9 "$f" "$f.tmp" && mv "$f.tmp" "$f"
+          done
+          ls -la out
+          ls -1 out
+          test -n "$(ls -A out)" || { echo "::error::No PDFs were produced"; exit 1; }
+
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdfs-${{ github.run_number }}
+          path: out/*.pdf
+          retention-days: 30
