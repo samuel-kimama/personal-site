@@ -4,6 +4,12 @@ import ResumePdf from "../../components/ResumePdf.astro";
 import { getResumeData } from "../../data/resume";
 
 export async function getStaticPaths() {
+  // Tailored resumes are private: only the resume-pdfs workflow builds them.
+  // Site deploys (Vercel, Pages) leave them out of dist entirely.
+  if (process.env.BUILD_TAILORED_RESUMES !== "true") {
+    return [];
+  }
+
   const resumes = await getCollection("resumes");
 
   return resumes.map((entry) => ({ params: { id: entry.id } }));

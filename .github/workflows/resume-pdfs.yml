@@ -81,6 +81,7 @@ jobs:
       - name: Build (renders the PDFs via astro-pdf)
         run: npm run build
         env:
+          BUILD_TAILORED_RESUMES: "true"
           NAME: ${{ secrets.NAME }}
           EMAIL: ${{ secrets.EMAIL }}
           LINKEDIN_PROFILE_URL: ${{ secrets.LINKEDIN_PROFILE_URL }}
