@@ -39,6 +39,20 @@ const getEnv = (key) => process.env[key] || env[key] || "";
 const site = getEnv("PUBLIC_SITE_URL")
   || (customDomain ? `https://${customDomain}` : "https://samuel-kimama.github.io");
 const isCI = getEnv("CI") === "true";
+const resumePdfOptions = {
+  throwOnFail: true,
+  pdf: {
+    format: "Letter",
+    printBackground: true,
+    preferCSSPageSize: true,
+    margin: {
+      top: "0",
+      right: "0",
+      bottom: "0",
+      left: "0",
+    },
+  },
+};
 
 export default defineConfig({
   site,
@@ -70,19 +84,14 @@ export default defineConfig({
         : undefined,
       pages: {
         "/resume-pdf": {
+          ...resumePdfOptions,
           path: "/Samuel-Kimama-Resume.pdf",
-          throwOnFail: true,
-          pdf: {
-            format: "Letter",
-            printBackground: true,
-            preferCSSPageSize: true,
-            margin: {
-              top: "0",
-              right: "0",
-              bottom: "0",
-              left: "0",
-            },
-          },
+        },
+        // Tailored resumes from src/data/resumes/<id>.yaml
+        fallback: (pathname) => {
+          const id = pathname.match(/^\/resume-pdf\/([^/]+)\/?$/)?.[1];
+
+          return id ? { ...resumePdfOptions, path: `/Samuel-Kimama-Resume-${id}.pdf` } : undefined;
         },
       },
     }),

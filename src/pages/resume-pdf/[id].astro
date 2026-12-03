@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import ResumePdf from "../../components/ResumePdf.astro";
+import { getResumeData } from "../../data/resume";
+
+export async function getStaticPaths() {
+  const resumes = await getCollection("resumes");
+
+  return resumes.map((entry) => ({ params: { id: entry.id } }));
+}
+
+const { id } = Astro.params;
+const resume = await getResumeData(id);
+---
+
+<ResumePdf resume={resume} />
