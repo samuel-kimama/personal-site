@@ -87,13 +87,13 @@ experience:
       Took the product from idea to 120 installs.
 
   - company: Survata
-    title: Lead Frontend Engineer
+    title: Senior Software Engineer
     location: San Francisco, CA
     start: 2015-06
     end: 2020-04
     summary: >
-      First frontend engineer, later de facto lead for a B2B SaaS
-      analytics platform.
+      First frontend engineer on a B2B SaaS analytics platform; led
+      frontend architecture as the team grew.
     highlights:
       - "Shipped multi-pay-period billing end to end: Groovy service logic, GORM schema changes designed with the CTO, and a self-serve survey extension in the UI that removed CSRs from the renewal path."
       - Owned an AngularJS to React migration, using incremental-vs-rewrite tradeoffs to preserve product velocity through the transition.
